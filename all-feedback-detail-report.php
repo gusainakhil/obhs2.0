@@ -13,6 +13,7 @@ if ($debug) {
 
 // Call reusable login check
 checkLogin();
+$hideSidebar = (int) ($_SESSION['type'] ?? 0) === 4;
 
 // Now fetch station name
 
@@ -363,14 +364,15 @@ $coach_type = isset($_GET['coach_type']) ? $_GET['coach_type'] : null;
 <body class="bg-slate-50">
 
     <!-- Mobile Sidebar Overlay -->
-    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
-    <!-- sidebar  -->
-    <?php
-    require_once 'includes/sidebar.php'
-        ?>
+    <?php if (!$hideSidebar): ?>
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+        <?php require_once 'includes/sidebar.php'; ?>
+    <?php else: ?>
+        <style>#menuToggle { display: none !important; }</style>
+    <?php endif; ?>
 
     <!-- Main Content -->
-    <div class="lg:ml-64 min-h-screen">
+    <div class="<?php echo $hideSidebar ? '' : 'lg:ml-64'; ?> min-h-screen">
 
         <!-- Top Navigation Bar -->
         <?php
@@ -659,20 +661,22 @@ $coach_type = isset($_GET['coach_type']) ? $_GET['coach_type'] : null;
         const sidebarOverlay = document.getElementById('sidebarOverlay');
         const closeSidebar = document.getElementById('closeSidebar');
 
-        menuToggle.addEventListener('click', () => {
-            sidebar.classList.remove('-translate-x-full');
-            sidebarOverlay.classList.remove('hidden');
-        });
+        if (menuToggle && sidebar && sidebarOverlay && closeSidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+            });
 
-        closeSidebar.addEventListener('click', () => {
-            sidebar.classList.add('-translate-x-full');
-            sidebarOverlay.classList.add('hidden');
-        });
+            closeSidebar.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            });
 
-        sidebarOverlay.addEventListener('click', () => {
-            sidebar.classList.add('-translate-x-full');
-            sidebarOverlay.classList.add('hidden');
-        });
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            });
+        }
     </script>
 
 </body>

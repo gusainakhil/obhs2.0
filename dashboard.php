@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if (isset($_SESSION['user_id']) && (int) ($_SESSION['type'] ?? 0) === 4) {
+    header('Location: railway%20/index.php');
+    exit;
+}
+
 require_once __DIR__ . '/includes/connection.php';
 
 $debug = false;

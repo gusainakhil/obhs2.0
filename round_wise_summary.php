@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once './includes/connection.php';
 require_once './includes/helpers.php';
 
@@ -253,6 +255,9 @@ if (session_status() === PHP_SESSION_ACTIVE) {
         </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php if (defined('RAILWAY_ROUND_ONLY') && RAILWAY_ROUND_ONLY): ?>
+    <base href="../">
+    <?php endif; ?>
     <title>Round-Wise Summary - <?php echo roundWiseEscape($station_name) ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -263,20 +268,31 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 <body class="bg-slate-50">
 
+    <?php require_once __DIR__ . '/includes/type4-content-protection.php'; ?>
+
     <!-- Mobile Sidebar Overlay -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
     <!-- sidebar  -->
-    <?php
-    require_once 'includes/sidebar.php'
-        ?>
+    <?php if (!defined('RAILWAY_ROUND_ONLY') || !RAILWAY_ROUND_ONLY): ?>
+        <?php require_once 'includes/sidebar.php'; ?>
+    <?php endif; ?>
 
     <!-- Main Content -->
-    <div class="lg:ml-64 min-h-screen">
+    <div class="<?php echo (defined('RAILWAY_ROUND_ONLY') && RAILWAY_ROUND_ONLY) ? '' : 'lg:ml-64'; ?> min-h-screen">
 
         <!-- Top Navigation Bar -->
-        <?php
-        require_once 'includes/header.php'
-            ?>
+        <?php if (defined('RAILWAY_ROUND_ONLY') && RAILWAY_ROUND_ONLY): ?>
+            <header class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white sticky top-0 z-30 shadow-md">
+                <div class="flex items-center justify-between px-4 lg:px-6 h-12">
+                    <h1 class="text-base lg:text-lg font-semibold">Round-Wise Summary - <?php echo roundWiseEscape($station_name); ?></h1>
+                    <a href="logout.php" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-md text-xs font-medium transition shadow">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Sign Out
+                    </a>
+                </div>
+            </header>
+        <?php else: ?>
+            <?php require_once 'includes/header.php'; ?>
+        <?php endif; ?>
 
         <!-- Main Content Area -->
         <main class="p-4 lg:p-6">
@@ -353,8 +369,10 @@ if (session_status() === PHP_SESSION_ACTIVE) {
                     <div class="export-buttons" style="flex-shrink: 0; display: flex; gap: 2px;">
                         <button type="button" class="btn-submit" id="printButton">Print</button>
                         <button type="button" class="btn-submit" id="excelButton">Export to Excel</button>
-                        <button type="button" class="btn-submit" id="downloadAllButton">📥  All Reports PDF</button>
-                        <button type="button" class="btn-submit" id="downloadAllExcelButton">📊  All Reports Excel</button>
+                        <?php if (!defined('RAILWAY_ROUND_ONLY') || !RAILWAY_ROUND_ONLY): ?>
+                            <button type="button" class="btn-submit" id="downloadAllButton">📥  All Reports PDF</button>
+                            <button type="button" class="btn-submit" id="downloadAllExcelButton">📊  All Reports Excel</button>
+                        <?php endif; ?>
                     </div>
                     <script>
                         function exportToCSV() {

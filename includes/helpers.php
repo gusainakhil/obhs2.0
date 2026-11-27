@@ -50,6 +50,24 @@ Note: If your subscription payment is overdue, please clear the payment to resto
               </div>";
         exit; // stop execution
     }
+
+    // Type-4 accounts are view-only across every authenticated report page.
+    if ((int) ($_SESSION['type'] ?? 0) === 4) {
+        $currentScript = basename((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''));
+
+        // Do not rely only on hidden buttons: block direct export/print URLs too.
+        if (preg_match('/(?:download|excel|export|print)/i', $currentScript)) {
+            http_response_code(403);
+            header('Content-Type: text/html; charset=UTF-8');
+            echo '<!doctype html><html><head><meta charset="utf-8"><title>Access denied</title></head>';
+            echo '<body style="font-family:Arial,sans-serif;padding:40px;text-align:center">';
+            echo '<h2>Download and print are disabled for this account.</h2>';
+            echo '<p><a href="javascript:history.back()">Go back</a></p></body></html>';
+            exit;
+        }
+
+        require_once __DIR__ . '/type4-content-protection.php';
+    }
 }
 
 //check if user subscription is active or not 

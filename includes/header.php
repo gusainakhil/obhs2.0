@@ -16,3 +16,4 @@
 
             </div>
         </header>
+<?php require_once __DIR__ . '/type4-content-protection.php'; ?>

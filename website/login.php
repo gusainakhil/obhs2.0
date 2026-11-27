@@ -11,6 +11,11 @@ if (isset($_SESSION['user_id']) && (int) ($_SESSION['type'] ?? 0) === 1) {
     exit;
 }
 
+if (isset($_SESSION['user_id']) && (int) ($_SESSION['type'] ?? 0) === 4) {
+    header('Location: ../railway%20/index.php');
+    exit;
+}
+
 if (isset($_SESSION['user_id'])) {
     header('Location: ../dashboard.php');
     exit;
@@ -28,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $mysqli->prepare(
             'SELECT user_id, organisation_name, username, email, station_id, password, type, status
              FROM OBHS_users
-             WHERE (username = ? OR email = ?) AND type IN (1, 2)
+             WHERE (username = ? OR email = ?) AND type IN (1, 2, 4)
              ORDER BY type ASC'
         );
 
@@ -53,6 +58,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         continue;
                     }
 
+                    if ((int) ($row['status'] ?? 0) === 1) {
+                        $loginError = 'Your account is disabled. Please contact the administrator.';
+                        $loggedIn = true;
+                        break;
+                    }
+
                     session_regenerate_id(true);
 
                     $_SESSION['user_id'] = $row['user_id'];
@@ -70,6 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $_SESSION['admin_username'] = $row['username'];
 
                         header('Location: ../admin/index.php');
+                        exit;
+                    }
+
+                    if ($userType === 4) {
+                        header('Location: ../railway%20/index.php');
                         exit;
                     }
 

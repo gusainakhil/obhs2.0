@@ -1,7 +1,13 @@
 <?php
-include 'includes/helpers.php';
-session_start();
-$station_name = getStationName($_SESSION['station_id']); ?>
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/includes/helpers.php';
+checkLogin();
+
+$station_name = getStationName($_SESSION['station_id']);
+?>
 <?php
 $passenger_id = isset($_GET['passenger_id']) ? $_GET['passenger_id'] : '';
 $station_id = isset($_GET['station_id']) ? $_GET['station_id'] : '';
