@@ -15,7 +15,6 @@ if ($debug) {
 checkLogin();
 
 // Now fetch station name
-
 $station_name = getStationName($_SESSION['station_id']);
 //?train=14807&coach=A1&from_date=2025-11-18&to_date=2025-11-24&coach_type=AC
 $station_name = getStationName($_SESSION['station_id']);
@@ -28,7 +27,6 @@ $coach_type = isset($_GET['coach_type']) ? $_GET['coach_type'] : null;
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

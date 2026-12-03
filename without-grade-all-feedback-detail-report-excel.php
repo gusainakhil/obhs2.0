@@ -13,7 +13,6 @@
         print_r($params);
         exit;
     }
-
     session_start();
     include './includes/connection.php';
     include './includes/helpers.php';
@@ -160,7 +159,6 @@
     $writer = new Xlsx($spreadsheet);
     $writer->save('php://output');
     exit;
-
     // Helper function to fetch feedback data (implement as per your DB)
     function getAllFeedbackDetailsWithoutGrade($train_no, $from_date, $to_date, $coach_type) {
         global $mysqli;

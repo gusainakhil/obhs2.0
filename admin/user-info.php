@@ -779,10 +779,10 @@ $is_active = $end_date > $today;
                                             <div class="info-row">
                                                 <span class="info-label"><i class="bi bi-box-arrow-up-right"></i> How to
                                                     Login </span>
-                                                <span class="info-value"><a href="http://obhs.beatleanalytics.in/"
+                                                <span class="info-value"><a href="https://beatleanalytics.com/"
                                                         target="_blank"
-                                                        class="link-display">http://obhs.beatleanalytics.in// -> Login
-                                                        -> BeatleAnalytics OBHS</a></span>
+                                                        class="link-display">https://beatleanalytics.com/ -> Product
+                                                        -> OBHS Management</a></span>
                                             </div>
                                             <div class="info-row">
                                                 <span class="info-label"><i class="bi bi-envelope-fill"></i>

@@ -1,13 +1,12 @@
 <?php
-if (isset($_SESSION['station_id']) && $_SESSION['station_id'] == 35) {
-    header("Location: https://obhs.beatleanalytics.in/");
-    exit;
-}
+session_start();
+
 include '../includes/connection.php';
 include '../includes/helpers.php';
 
 // Enable error reporting for development
-$debug = true; // set to false in production
+$debug = true;
+
 if ($debug) {
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
@@ -17,8 +16,19 @@ if ($debug) {
 // Check login
 checkLogin();
 
+// Get station ID
+$station_id = (int) ($_SESSION['station_id'] ?? 0);
+
+// Redirect station ID 35
+if ($station_id === 00) {
+    header("Location: https://obhs.beatleanalytics.in/");
+    exit;
+}
+
 // Get station information
-$station_name = getStationName($_SESSION['station_id']);
+$station_name = getStationName($station_id);
+
+// Continue your existing code...
 $station_id = (int) ($_SESSION['station_id'] ?? 0);
 
 $show_otp_skip_toggle = false;

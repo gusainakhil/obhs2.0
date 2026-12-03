@@ -249,11 +249,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </h4>
                 <div class="row mb-4">
                     <div class="col-md-4">
-                        <label class="form-label">REN ID</label>
+                        <label class="form-label">REN ID (optional)</label>
                         <input type="text" name="REN_ID" class="form-control">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Rakshak ID</label>
+                        <label class="form-label">Other ID</label>
                         <input type="text" name="Rakshak_ID" class="form-control">
                     </div>
                     <div class="col-md-4">

@@ -459,5 +459,4 @@ if (!empty($selected_grade) && !empty($selected_train_from) && !empty($selected_
     </script>
 
 </body>
-
 </html>

@@ -23,7 +23,6 @@ function getAllFeedbacksForPassenger($passenger_id) {
     }
     return $data;
 }
-
 function getAllFeedbackDetailsWithoutGrade($train_no, $from_date, $to_date, $coach_type) {
     global $mysqli;
     $where = [];

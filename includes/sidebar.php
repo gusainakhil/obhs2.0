@@ -46,7 +46,7 @@ $resolve_sidebar_icon = static function ($label) {
         'Dashboard' => '▦',
         'Round Wise Summary' => '◉',
         'Round Wise Summary Without Grade' => '◎',
-        'Daily Feedback Report' => '◬',
+        'Feedback Report' => '◬',
         'Photo Report' => '▣',
         'Photo Report Time Slot' => '◫',
         'Photo Report Coach Wise' => '▣',
@@ -108,16 +108,7 @@ if ($reports_stmt) {
     if ($reports_result) {
         while ($row = $reports_result->fetch_assoc()) {
             $report_label = trim((string) ($row['reports_name'] ?? ''));
-            $report_link = trim((string) ($row['link'] ?? ''));
-
-            if ($report_label === 'Feedback Report') {
-                $report_label = 'Daily Feedback Report';
-            }
-            if ($report_link === 'feedback-single-train-report.php') {
-                $report_link = 'daily-feedback-report.php';
-            }
-
-            $report_href = $build_project_href($report_link);
+            $report_href = $build_project_href($row['link'] ?? '');
 
             if ($report_label === '' || $report_href === '') {
                 continue;
@@ -142,9 +133,9 @@ $sidebar_links = array_merge($sidebar_links, $assigned_report_links);
 
 if ($station_id === 8) {
     $sidebar_links[] = [
-        'href' => $build_project_href('daily-feedback-report.php'),
-        'icon' => $resolve_sidebar_icon('Daily Feedback Report'),
-        'label' => 'Daily Feedback Report',
+        'href' => $build_project_href('feedback-single-train-report.php'),
+        'icon' => $resolve_sidebar_icon('Train Report'),
+        'label' => 'Train Report',
     ];
     $sidebar_links[] = [
         'href' => $build_project_href('view-pdf-attendece.php'),

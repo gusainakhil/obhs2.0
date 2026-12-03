@@ -16,7 +16,6 @@ checkLogin();
 
 // Now fetch station name
 $station_name = getStationName($_SESSION['station_id']);
-
 ?>
 <!DOCTYPE html>
 <html lang="en">

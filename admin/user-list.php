@@ -138,7 +138,8 @@ if (!isset($_SESSION['user_id'])) {
                         ?>
                         <tr class="align-middle">
                           <td><?php echo $i++; ?></td>
-                          <td>
+                          <!--<td><?php echo htmlspecialchars($user['station_name'] ?? ''); ?></td>-->
+                              <td>
                             <a
                               href="station-data-export.php?user_id=<?php echo (int)$user['user_id']; ?>"
                               class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover fw-semibold"

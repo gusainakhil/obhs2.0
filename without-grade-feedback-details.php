@@ -25,7 +25,6 @@ $from_date = isset($_GET['from_date']) ? $_GET['from_date'] : null;
 $to_date = isset($_GET['to_date']) ? $_GET['to_date'] : null;
 $coach_type = isset($_GET['coach_type']) ? $_GET['coach_type'] : null;
 
-
 ?>
 <!DOCTYPE html>
 <html lang="en">

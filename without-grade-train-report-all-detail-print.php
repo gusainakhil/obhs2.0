@@ -22,7 +22,6 @@ function getAllFeedbacksForPassenger($passenger_id) {
     }
     return $data;
 }
-
 // Helper function to fetch feedback data
 function getAllFeedbackDetailsWithoutGrade($train_no, $from_date, $to_date, $coach_type) {
     global $mysqli;

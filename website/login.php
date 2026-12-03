@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
 
                     if ($userType === 4) {
-                        header('Location: ../railway%20/index.php');
+                        header('Location: ../railway/index.php');
                         exit;
                     }
 
