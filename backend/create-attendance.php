@@ -19,7 +19,7 @@ $station_id = $_SESSION['station_id'];
 
 // Decide employee table based on station
 $employeeTable = 'base_employees';
-if ($station_id == 17) {
+if ($station_id == 17 || $station_id == 25 || $station_id == 26 || $station_id == 27 || $station_id == 28 ) {
     $employeeTable = 'base_employees_jodhpur';
 }
 
