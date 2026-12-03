@@ -206,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                         <div class="form-group">
                             <label>Ph Number:</label>
-                            <input type="text" name="phone_number" placeholder="Enter Phone Number" required>
+                            <input type="text" maxlength="10" name="phone_number" placeholder="Enter Phone Number" required>
                         </div>
                        
                             <input  type="hidden" name="coach_type" value="TTE" readonly>
