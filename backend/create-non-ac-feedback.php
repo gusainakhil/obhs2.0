@@ -192,7 +192,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="form-row">
                         <div class="form-group">
                             <label>PNR Number:</label>
-                            <input type="text" name="pnr_number" placeholder="Enter PNR Number" required>
+                            <input type="text" maxlength="10" name="pnr_number" placeholder="Enter PNR Number" required>
                         </div>
                         
                       
